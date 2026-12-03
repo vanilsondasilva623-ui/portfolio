@@ -1,0 +1,2007 @@
+/* ==========================================================================
+   PORTFÓLIO PESSOAL — VANILSON DA SILVA
+   Tema: Futurista | Paleta: azul, branco, preto e verde
+   Stack: HTML5 + CSS3 + Bootstrap 5
+   --------------------------------------------------------------------------
+   ÍNDICE
+   01. Variáveis e reset
+   02. Base e tipografia
+   03. Componentes utilitários (gradiente, botões, badges)
+   04. Barra de progresso de leitura
+   05. Navbar
+   06. Hero
+   07. Seções e títulos
+   08. Sobre mim
+   09. Projetos
+   10. Experiência e formação
+   11. Contato
+   12. Footer e botão "voltar ao topo"
+   13. Animações de scroll
+   14. Responsividade
+   15. Preferência por menos movimento
+   ========================================================================== */
+
+
+/* ==========================================================================
+   01. VARIÁVEIS E RESET
+   ========================================================================== */
+:root {
+  /* Cores */
+  --bg: #0c1118;
+  --bg-soft: #121a24;
+  --surface: rgba(21, 30, 42, 0.88);
+  --surface-solid: #141e29;
+  --border: rgba(161, 179, 201, 0.14);
+  --border-strong: rgba(161, 179, 201, 0.36);
+
+  --blue: #56779f;
+  --blue-light: #aabbd0;
+  --blue-dark: #263c55;
+  --green: #91ad9c;
+  --green-dark: #4b6957;
+  --white: #eef2f6;
+  --muted: #a8b3c0;
+  --muted-soft: #778595;
+
+  /* Gradientes */
+  --grad-main: linear-gradient(120deg, #c0cede 0%, #9aafc9 100%);
+  --grad-soft: linear-gradient(140deg, rgba(103, 140, 183, 0.12), rgba(145, 173, 156, 0.07));
+
+  /* Tipografia */
+  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Sombras */
+  --shadow-sm: 0 8px 22px rgba(0, 0, 0, 0.22);
+  --shadow-lg: 0 24px 54px rgba(0, 0, 0, 0.28);
+  --glow-blue: 0 0 24px rgba(86, 119, 159, 0.14);
+  --glow-green: 0 0 24px rgba(145, 173, 156, 0.12);
+
+  /* Layout */
+  --radius: 18px;
+  --radius-sm: 12px;
+  --nav-h: 84px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Compensa a navbar fixa ao navegar por âncoras */
+  scroll-padding-top: calc(var(--nav-h) + 8px);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+/* Grade futurista de fundo fixa, com fade radial no topo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(90, 169, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(90, 169, 255, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 10%, transparent 75%);
+}
+
+/* Brilhos desfocados de fundo (azul e verde) */
+.bg-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-glow span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.5;
+}
+
+.bg-glow .glow-blue {
+  width: 560px;
+  height: 560px;
+  top: -220px;
+  left: -180px;
+  background: #0b3fa8;
+}
+
+.bg-glow .glow-green {
+  width: 460px;
+  height: 460px;
+  top: 30%;
+  right: -220px;
+  background: #0b7a58;
+  opacity: 0.35;
+}
+
+.bg-glow .glow-blue-2 {
+  width: 520px;
+  height: 520px;
+  bottom: -260px;
+  left: 30%;
+  background: #123a8a;
+  opacity: 0.3;
+}
+
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05080f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--blue), var(--green));
+  border-radius: 20px;
+  border: 2px solid #05080f;
+}
+
+/* Seleção de texto */
+::selection {
+  background: rgba(53, 240, 160, 0.28);
+  color: #fff;
+}
+
+/* Foco visível para acessibilidade */
+a:focus-visible,
+button:focus-visible,
+.form-control:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+
+/* ==========================================================================
+   02. BASE E TIPOGRAFIA
+   ========================================================================== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+
+p {
+  color: var(--muted);
+}
+
+a {
+  text-decoration: none;
+  color: var(--blue-light);
+  transition: color 0.25s ease;
+}
+
+a:hover {
+  color: var(--green);
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* ==========================================================================
+   03. COMPONENTES UTILITÁRIOS
+   ========================================================================== */
+
+/* Texto com gradiente azul → verde */
+.text-gradient {
+  background: var(--grad-main);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Etiqueta de seção (estilo código) */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 1rem;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--green));
+}
+
+/* Pílula / badge */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(10, 18, 32, 0.7);
+  backdrop-filter: blur(10px);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.pill:hover {
+  border-color: var(--border-strong);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.pill i {
+  color: var(--green);
+}
+
+/* Ponto pulsante de "disponível" */
+.pulse-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 12px var(--green);
+  flex-shrink: 0;
+}
+
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--green);
+  animation: pulse 2s ease-out infinite;
+}
+
+/* Botões --------------------------------------------------------------- */
+.btn-neon,
+.btn-ghost {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.9rem;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.98rem;
+  letter-spacing: 0.01em;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.35s ease,
+              color 0.35s ease,
+              border-color 0.35s ease,
+              background-color 0.35s ease;
+}
+
+/* Botão principal com gradiente e brilho */
+.btn-neon {
+  color: #02060d;
+  background: linear-gradient(120deg, var(--blue-light), var(--blue) 45%, var(--green));
+  background-size: 200% 100%;
+  border: none;
+  box-shadow: 0 12px 30px rgba(47, 128, 255, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-neon:hover,
+.btn-neon:focus {
+  color: #02060d;
+  transform: translateY(-4px);
+  background-position: 100% 0;
+  box-shadow: 0 18px 45px rgba(53, 240, 160, 0.32), 0 0 0 1px rgba(53, 240, 160, 0.4);
+}
+
+/* Faixa de brilho que atravessa o botão no hover */
+.btn-neon::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+}
+
+.btn-neon:hover::after {
+  left: 130%;
+}
+
+/* Botão secundário (contorno) */
+.btn-ghost {
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(8px);
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus {
+  color: var(--green);
+  border-color: var(--green);
+  background: rgba(53, 240, 160, 0.06);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px rgba(53, 240, 160, 0.14);
+}
+
+.btn-neon i,
+.btn-ghost i {
+  font-size: 1.05em;
+  transition: transform 0.3s ease;
+}
+
+.btn-neon:hover i,
+.btn-ghost:hover i {
+  transform: translateX(3px);
+}
+
+/* Cards de vidro reutilizáveis */
+.glass-card {
+  background: linear-gradient(160deg, rgba(18, 28, 46, 0.75), rgba(7, 12, 22, 0.85));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(14px);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+              border-color 0.45s ease,
+              box-shadow 0.45s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-lg), var(--glow-blue);
+}
+
+
+/* ==========================================================================
+   04. BARRA DE PROGRESSO DE LEITURA
+   ========================================================================== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--grad-main);
+  box-shadow: 0 0 14px rgba(53, 240, 160, 0.7);
+  z-index: 2000;
+  transition: width 0.1s linear;
+}
+
+
+/* ==========================================================================
+   05. NAVBAR
+   ========================================================================== */
+.navbar {
+  padding: 1.35rem 0;
+  background: transparent;
+  transition: padding 0.35s ease, background-color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  border-bottom: 1px solid transparent;
+}
+
+/* Estado após rolar a página: vidro escuro com blur */
+.navbar.scrolled {
+  padding: 0.75rem 0;
+  background: rgba(4, 7, 13, 0.82);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom-color: var(--border);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* Marca */
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+
+.navbar-brand:hover {
+  color: var(--white);
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(140deg, var(--blue), var(--green));
+  color: #03080f;
+  font-size: 1.15rem;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(47, 128, 255, 0.45);
+}
+
+.brand-text span {
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+/* Links de navegação */
+.navbar .nav-link {
+  position: relative;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.5rem 0.9rem !important;
+  transition: color 0.25s ease;
+}
+
+.navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.15rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--blue-light), var(--green));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: var(--white);
+}
+
+.navbar .nav-link:hover::after,
+.navbar .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* Botão do menu mobile */
+.navbar-toggler {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.45rem 0.6rem;
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.navbar-toggler:hover {
+  border-color: var(--border-strong);
+  background: rgba(47, 128, 255, 0.1);
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+  outline: none;
+}
+
+.navbar-toggler i {
+  color: var(--white);
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+/* CTA dentro da navbar */
+.navbar .btn-nav {
+  padding: 0.6rem 1.25rem;
+  font-size: 0.9rem;
+  margin-left: 0.6rem;
+}
+
+
+/* ==========================================================================
+   06. HERO
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--nav-h) + 40px) 0 90px;
+  overflow: hidden;
+}
+
+/* Brilho radial atrás do texto */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 10%;
+  left: -10%;
+  width: 60vw;
+  height: 60vw;
+  max-width: 780px;
+  max-height: 780px;
+  background: radial-gradient(circle, rgba(47, 128, 255, 0.18), transparent 62%);
+  pointer-events: none;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+/* O selo do hero fica acima do texto, em linha própria */
+.hero-copy > .eyebrow {
+  display: flex;
+}
+
+.hero-title {
+  font-size: clamp(2.4rem, 5.6vw, 4.35rem);
+  line-height: 1.06;
+  margin: 0 0 1.4rem;
+  letter-spacing: -0.035em;
+}
+
+.hero-title .line {
+  display: block;
+}
+
+.hero-lead {
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  max-width: 560px;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+/* Linha digitada com cursor */
+.hero-typing {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.85rem, 1.6vw, 1rem);
+  color: var(--blue-light);
+  margin-bottom: 1.6rem;
+  min-height: 1.6em;
+}
+
+.hero-typing .prompt {
+  color: var(--green);
+}
+
+.hero-typing #typed {
+  color: var(--white);
+  font-weight: 500;
+}
+
+.hero-typing .caret {
+  display: inline-block;
+  width: 9px;
+  height: 1.15em;
+  background: var(--green);
+  animation: blink 1s steps(1) infinite;
+}
+
+/* Estatísticas */
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.6rem;
+  margin-top: 2.8rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(122, 170, 255, 0.12);
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--white);
+}
+
+.stat-number .plus {
+  color: var(--green);
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-soft);
+  margin-top: 0.5rem;
+}
+
+/* --- Moldura da foto --- */
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 420px;
+}
+
+.photo-frame {
+  position: relative;
+  width: min(380px, 76vw);
+  aspect-ratio: 4 / 5;
+  padding: 9px;
+  border-radius: 30px;
+  background: linear-gradient(150deg, rgba(107, 176, 255, 0.95), rgba(47, 128, 255, 0.5) 40%, rgba(53, 240, 160, 0.85));
+  box-shadow: 0 30px 90px rgba(20, 60, 160, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  z-index: 2;
+}
+
+/* Halo desfocado atrás da moldura */
+.photo-frame::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(47, 128, 255, 0.55), rgba(53, 240, 160, 0.18) 55%, transparent 72%);
+  filter: blur(45px);
+  z-index: -2;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 22px;
+  display: block;
+}
+
+/* Anel tracejado girando ao redor */
+.photo-ring {
+  position: absolute;
+  inset: -24px;
+  border: 1px dashed rgba(107, 176, 255, 0.4);
+  border-radius: 44px;
+  z-index: -1;
+  animation: spin 28s linear infinite;
+}
+
+/* Chips flutuantes com tecnologias */
+.float-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.95rem;
+  border-radius: 14px;
+  background: rgba(8, 14, 26, 0.88);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--white);
+  box-shadow: var(--shadow-sm);
+  animation: float 6s ease-in-out infinite;
+  z-index: 3;
+}
+
+.float-chip i {
+  font-size: 1.05rem;
+}
+
+.chip-1 {
+  top: 6%;
+  left: -12%;
+  animation-delay: 0s;
+}
+
+.chip-1 i {
+  color: #ff8a4c;
+}
+
+.chip-2 {
+  top: 42%;
+  right: -14%;
+  animation-delay: 1.4s;
+}
+
+.chip-2 i {
+  color: #9d7bff;
+}
+
+.chip-3 {
+  bottom: 4%;
+  left: -6%;
+  animation-delay: 2.6s;
+}
+
+.chip-3 i {
+  color: var(--green);
+}
+
+/* Indicador de scroll */
+.scroll-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted-soft);
+  z-index: 3;
+}
+
+.scroll-hint .mouse {
+  width: 22px;
+  height: 36px;
+  border: 1px solid rgba(143, 163, 191, 0.5);
+  border-radius: 12px;
+  position: relative;
+}
+
+.scroll-hint .mouse::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 3px;
+  height: 7px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--green);
+  animation: wheel 1.8s ease-in-out infinite;
+}
+
+
+/* ==========================================================================
+   07. SEÇÕES E TÍTULOS
+   ========================================================================== */
+.section {
+  position: relative;
+  padding: clamp(64px, 8vw, 104px) 0;
+}
+
+.section-alt {
+  background: linear-gradient(180deg, transparent, rgba(8, 13, 24, 0.72) 18%, rgba(8, 13, 24, 0.72) 82%, transparent);
+}
+
+.section-head {
+  max-width: 720px;
+  margin: 0 auto 3.5rem;
+  text-align: center;
+}
+
+.section-title {
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.section-sub {
+  font-size: 1.02rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+
+/* ==========================================================================
+   08. SOBRE MIM
+   ========================================================================== */
+
+/* Janela de código decorativa */
+.code-window {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #0a1222, #05080f);
+  box-shadow: var(--shadow-lg);
+}
+
+.code-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  background: radial-gradient(circle at 85% 10%, rgba(53, 240, 160, 0.12), transparent 45%);
+  pointer-events: none;
+}
+
+.code-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.code-bar .dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.code-bar .dot.red { background: #ff5f57; }
+.code-bar .dot.yellow { background: #febc2e; }
+.code-bar .dot.green { background: #28c840; }
+
+.code-bar .file {
+  margin-left: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted-soft);
+}
+
+.code-body {
+  margin: 0;
+  padding: 1.4rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.95;
+  color: #c7d6ea;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.code-body .tok-com { color: #5c7291; font-style: italic; }
+.code-body .tok-key { color: #7cc0ff; }
+.code-body .tok-str { color: #45e8a8; }
+.code-body .tok-fn  { color: #ffd479; }
+.code-body .tok-num { color: #c792ea; }
+
+/* Texto do "Sobre" */
+.about-text p {
+  font-size: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.about-text strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+/* Lista de destaques */
+.about-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.6rem 0 2rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.about-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.about-list i {
+  color: var(--green);
+  font-size: 1.05rem;
+  margin-top: 0.15rem;
+}
+
+/* Barras de habilidade */
+.skill + .skill {
+  margin-top: 1.35rem;
+}
+
+.skill-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.55rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--white);
+}
+
+.skill-head span:last-child {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--green);
+}
+
+.progress {
+  height: 7px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 0;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--blue), var(--green));
+  box-shadow: 0 0 14px rgba(53, 240, 160, 0.45);
+  transition: width 1.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Grade de tecnologias */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 0.8rem;
+  margin-top: 2rem;
+}
+
+.tech-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: transform 0.35s ease, border-color 0.35s ease, color 0.35s ease, background-color 0.35s ease;
+}
+
+.tech-item i {
+  font-size: 1.45rem;
+  color: var(--blue-light);
+  transition: color 0.35s ease, transform 0.35s ease;
+}
+
+.tech-item:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-strong);
+  color: var(--white);
+  background: rgba(47, 128, 255, 0.08);
+}
+
+.tech-item:hover i {
+  color: var(--green);
+  transform: scale(1.1);
+}
+
+
+/* ==========================================================================
+   09. PROJETOS
+   ========================================================================== */
+.project-card {
+  position: relative;
+  height: 100%;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(15, 24, 40, 0.92), rgba(6, 10, 18, 0.96));
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+              border-color 0.5s ease,
+              box-shadow 0.5s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-12px);
+  border-color: rgba(107, 176, 255, 0.55);
+  box-shadow: 0 35px 80px rgba(0, 25, 80, 0.6), 0 0 0 1px rgba(53, 240, 160, 0.18);
+}
+
+/* Mídia */
+.project-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #070b14;
+}
+
+.project-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.5s ease;
+}
+
+.project-card:hover .project-media img {
+  transform: scale(1.07);
+  filter: saturate(1.15);
+}
+
+/* Sobreposição em gradiente na base da imagem */
+.project-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 6, 12, 0) 40%, rgba(6, 10, 18, 0.85) 100%);
+  pointer-events: none;
+}
+
+.project-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 2;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(4, 8, 16, 0.75);
+  border: 1px solid rgba(53, 240, 160, 0.45);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.project-body {
+  padding: 1.6rem 1.7rem 1.8rem;
+}
+
+.project-category {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blue-light);
+  margin-bottom: 0.6rem;
+}
+
+.project-title {
+  font-size: 1.35rem;
+  margin-bottom: 0.7rem;
+}
+
+.project-desc {
+  font-size: 0.94rem;
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.4rem;
+}
+
+.project-tags span {
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(122, 170, 255, 0.18);
+  background: rgba(47, 128, 255, 0.07);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #a9c4e8;
+}
+
+.project-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(122, 170, 255, 0.1);
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--white);
+  transition: color 0.3s ease, gap 0.3s ease;
+}
+
+.project-link i {
+  color: var(--green);
+  transition: transform 0.3s ease;
+}
+
+.project-link:hover {
+  color: var(--green);
+}
+
+.project-link:hover i {
+  transform: translate(3px, -3px);
+}
+
+.project-icons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--muted);
+  font-size: 1rem;
+  transition: transform 0.3s ease, color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.icon-btn:hover {
+  color: #03080f;
+  background: var(--green);
+  border-color: var(--green);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(53, 240, 160, 0.3);
+}
+
+/* Chamada final de projetos */
+.projects-cta {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+
+/* ==========================================================================
+   10. EXPERIÊNCIA E FORMAÇÃO
+   ========================================================================== */
+.column-title {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1.1rem;
+  margin-bottom: 1.8rem;
+}
+
+.column-title i {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--grad-soft);
+  border: 1px solid var(--border);
+  color: var(--green);
+  font-size: 1.1rem;
+}
+
+/* Linha vertical da timeline */
+.timeline {
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--blue), rgba(53, 240, 160, 0.7), transparent);
+  border-radius: 2px;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 46px;
+  padding-bottom: 1.5rem;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* Ponto da timeline */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 22px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--blue-light);
+  box-shadow: 0 0 0 4px rgba(47, 128, 255, 0.14), 0 0 16px rgba(47, 128, 255, 0.6);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  z-index: 1;
+}
+
+.timeline-item:hover::before {
+  border-color: var(--green);
+  box-shadow: 0 0 0 4px rgba(53, 240, 160, 0.16), 0 0 20px rgba(53, 240, 160, 0.7);
+}
+
+.timeline-card {
+  padding: 1.35rem 1.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: rgba(12, 20, 34, 0.6);
+  transition: transform 0.4s ease, border-color 0.4s ease, background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.timeline-item:hover .timeline-card {
+  transform: translateX(5px);
+  border-color: var(--border-strong);
+  background: rgba(16, 26, 44, 0.85);
+  box-shadow: var(--shadow-sm);
+}
+
+.timeline-date {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  margin-bottom: 0.65rem;
+  border-radius: 999px;
+  background: rgba(47, 128, 255, 0.12);
+  border: 1px solid rgba(47, 128, 255, 0.25);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--blue-light);
+}
+
+.timeline-title {
+  font-size: 1.02rem;
+  margin-bottom: 0.2rem;
+}
+
+.timeline-org {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--green);
+  margin-bottom: 0.5rem;
+}
+
+.timeline-text {
+  font-size: 0.9rem;
+  margin: 0;
+  color: var(--muted);
+}
+
+
+/* ==========================================================================
+   11. CONTATO
+   ========================================================================== */
+.contact-info {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: rgba(12, 20, 34, 0.55);
+  transition: transform 0.35s ease, border-color 0.35s ease, background-color 0.35s ease;
+}
+
+.contact-item:hover {
+  transform: translateX(5px);
+  border-color: var(--border-strong);
+  background: rgba(16, 26, 44, 0.8);
+}
+
+.contact-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: var(--grad-soft);
+  border: 1px solid var(--border);
+  color: var(--green);
+  font-size: 1.15rem;
+}
+
+.contact-item small {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-soft);
+}
+
+.contact-item strong,
+.contact-item a {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.contact-item a:hover {
+  color: var(--green);
+}
+
+/* Redes sociais */
+.social-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+
+.social-btn {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--muted);
+  font-size: 1.15rem;
+  transition: transform 0.35s ease, color 0.35s ease, border-color 0.35s ease,
+              background-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.social-btn:hover {
+  color: #03080f;
+  background: linear-gradient(140deg, var(--blue-light), var(--green));
+  border-color: transparent;
+  transform: translateY(-5px);
+  box-shadow: 0 12px 26px rgba(53, 240, 160, 0.28);
+}
+
+/* Formulário */
+.form-card {
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+}
+
+.form-label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 0.45rem;
+}
+
+.form-control {
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--white);
+  font-size: 0.95rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.form-control::placeholder {
+  color: #52627a;
+}
+
+.form-control:focus {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--blue);
+  color: var(--white);
+  box-shadow: 0 0 0 4px rgba(47, 128, 255, 0.16);
+}
+
+.form-control:focus::placeholder {
+  color: #7a8ba3;
+}
+
+textarea.form-control {
+  min-height: 140px;
+  resize: vertical;
+}
+
+/* Mensagem de sucesso do formulário */
+.form-feedback {
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.2rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(53, 240, 160, 0.35);
+  background: rgba(53, 240, 160, 0.08);
+  color: var(--green);
+  font-size: 0.9rem;
+}
+
+.form-feedback.show {
+  display: flex;
+  animation: fadeUp 0.5s ease both;
+}
+
+
+/* ==========================================================================
+   12. FOOTER E BOTÃO "VOLTAR AO TOPO"
+   ========================================================================== */
+.footer {
+  position: relative;
+  margin-top: 2rem;
+  padding: 4.5rem 0 0;
+  border-top: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(5, 9, 16, 0.4), rgba(3, 5, 10, 0.95));
+  overflow: hidden;
+}
+
+/* Linha luminosa no topo do footer */
+.footer::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--blue), var(--green), transparent);
+  opacity: 0.7;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+.footer-text {
+  font-size: 0.92rem;
+  max-width: 320px;
+  color: var(--muted);
+}
+
+.footer-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 1.1rem;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer-links a::before {
+  content: "›";
+  color: var(--green);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.footer-links a:hover {
+  color: var(--white);
+  transform: translateX(4px);
+}
+
+/* Links de contato: ícone no lugar da seta */
+.footer-links-icons a::before,
+.footer-links-icons li > span::before {
+  content: none;
+}
+
+.footer-links-icons a {
+  gap: 0.7rem;
+}
+
+.footer-links-icons i {
+  color: var(--green);
+  font-size: 1rem;
+}
+
+.footer-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.footer-location i {
+  color: var(--green);
+}
+
+.footer-bottom {
+  margin-top: 3.5rem;
+  padding: 1.4rem 0;
+  border-top: 1px solid rgba(122, 170, 255, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  font-size: 0.84rem;
+  color: var(--muted-soft);
+}
+
+.footer-bottom p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--muted-soft);
+}
+
+.footer-bottom .heart {
+  color: var(--green);
+}
+
+/* Botão flutuante de voltar ao topo */
+.to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1500;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: rgba(8, 14, 26, 0.85);
+  backdrop-filter: blur(12px);
+  color: var(--white);
+  font-size: 1.1rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease,
+              background-color 0.35s ease, color 0.35s ease;
+}
+
+.to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.to-top:hover {
+  color: #03080f;
+  background: linear-gradient(140deg, var(--blue-light), var(--green));
+  border-color: transparent;
+  box-shadow: 0 10px 26px rgba(53, 240, 160, 0.3);
+}
+
+
+/* ==========================================================================
+   13. ANIMAÇÕES DE SCROLL
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(42px);
+  transition: opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+              transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-left {
+  transform: translateX(-52px);
+}
+
+.reveal-right {
+  transform: translateX(52px);
+}
+
+.reveal-zoom {
+  transform: scale(0.92);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Keyframes */
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes wheel {
+  0% { opacity: 1; transform: translateY(0); }
+  60% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 0; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ==========================================================================
+   14. RESPONSIVIDADE
+   ========================================================================== */
+
+/* Tablets e notebooks pequenos */
+@media (max-width: 1199.98px) {
+  .chip-1 { left: -4%; }
+  .chip-2 { right: -5%; }
+}
+
+/* Até 991px: menu mobile e empilhamento das colunas */
+@media (max-width: 991.98px) {
+  .navbar {
+    padding: 0.9rem 0;
+  }
+
+  .navbar-collapse {
+    margin-top: 0.9rem;
+    padding: 1rem 1.1rem 1.3rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: rgba(5, 9, 16, 0.97);
+    backdrop-filter: blur(20px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .navbar .nav-link {
+    padding: 0.65rem 0.3rem !important;
+  }
+
+  .navbar .nav-link::after {
+    left: 0.3rem;
+    right: auto;
+    width: 26px;
+    bottom: 0.35rem;
+  }
+
+  .navbar .btn-nav {
+    margin: 0.8rem 0 0;
+    width: 100%;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: calc(var(--nav-h) + 30px);
+    text-align: center;
+  }
+
+  .hero-typing,
+  .hero .d-flex {
+    justify-content: center;
+  }
+
+  .hero-lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-stats {
+    justify-content: center;
+    gap: 1.8rem 2.4rem;
+  }
+
+  .hero-visual {
+    margin-top: 3.5rem;
+    min-height: auto;
+  }
+
+  .scroll-hint {
+    display: none;
+  }
+
+  .about-text {
+    margin-top: 2.5rem;
+  }
+
+  .section-head {
+    margin-bottom: 2.6rem;
+  }
+
+  .projects-cta .btn-neon {
+    width: 100%;
+  }
+
+  .form-card {
+    margin-top: 2rem;
+  }
+
+  .footer {
+    text-align: left;
+  }
+}
+
+/* Até 767px: ajustes de tipografia e espaçamento */
+@media (max-width: 767.98px) {
+  :root {
+    --nav-h: 74px;
+  }
+
+  .hero {
+    padding-bottom: 70px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.15rem, 9vw, 3rem);
+  }
+
+  .hero .d-flex.gap-3 {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero .btn-neon,
+  .hero .btn-ghost {
+    width: 100%;
+  }
+
+  .photo-frame {
+    width: min(320px, 82vw);
+  }
+
+  .float-chip {
+    font-size: 0.74rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .chip-1 { top: 2%; left: -2%; }
+  .chip-2 { top: 54%; right: -2%; }
+  .chip-3 { bottom: -2%; left: 2%; }
+
+  .project-body {
+    padding: 1.4rem 1.3rem 1.5rem;
+  }
+
+  .timeline-item {
+    padding-left: 40px;
+  }
+
+  .footer-bottom {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .to-top {
+    right: 14px;
+    bottom: 14px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* Até 575px: celulares pequenos */
+@media (max-width: 575.98px) {
+  body {
+    font-size: 0.97rem;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem 0.8rem;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-size: 1.55rem;
+  }
+
+  .stat-label {
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
+  }
+
+  .code-body {
+    font-size: 0.72rem;
+    padding: 1.1rem;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+
+  .contact-item {
+    padding: 0.9rem;
+  }
+
+  .contact-item strong,
+  .contact-item a {
+    font-size: 0.9rem;
+    word-break: break-word;
+  }
+
+  .form-card {
+    padding: 1.35rem;
+  }
+}
+
+
+/* ==========================================================================
+   15. PREFERÊNCIA POR MENOS MOVIMENTO
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Acabamento visual mais discreto */
+body::before {
+  opacity: 0.3;
+  background-size: 80px 80px;
+}
+
+.bg-glow span {
+  opacity: 0.14;
+  filter: blur(130px);
+}
+
+.bg-glow .glow-green,
+.bg-glow .glow-blue-2 {
+  opacity: 0.1;
+}
+
+.scroll-progress {
+  box-shadow: none;
+}
+
+.hero::before {
+  opacity: 0.35;
+}
+
+.btn-neon::after,
+.photo-ring,
+.footer::before {
+  display: none;
+}
+
+.btn-neon {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-neon:hover,
+.btn-neon:focus {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus {
+  box-shadow: none;
+}
+
+.photo-frame {
+  padding: 7px;
+  border: 1px solid var(--border-strong);
+  background: #17212d;
+  box-shadow: var(--shadow-lg);
+}
+
+.photo-frame::before {
+  opacity: 0.25;
+}
+
+.float-chip {
+  background: #141e29;
+  box-shadow: var(--shadow-sm);
+  animation: none;
+}
+
+.code-window,
+.project-card {
+  box-shadow: var(--shadow-sm);
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.project-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  color: var(--muted);
+}
+
+.project-preview::after {
+  display: none;
+}
+
+.project-preview i {
+  color: var(--blue-light);
+  font-size: 2.8rem;
+}
+
+.project-preview span {
+  font-size: 0.9rem;
+}
+
+.timeline-item::before {
+  box-shadow: 0 0 0 4px rgba(86, 119, 159, 0.1);
+}
+
+.timeline-item:hover::before {
+  box-shadow: 0 0 0 4px rgba(145, 173, 156, 0.12);
+}
+
+.contact-item:hover,
+.timeline-item:hover .timeline-card {
+  transform: none;
+}
+
+.social-btn:hover,
+.to-top:hover {
+  color: var(--white);
+  background: var(--blue-dark);
+  border-color: var(--border-strong);
+  box-shadow: none;
+}
+
+.contact-cta h3 {
+  margin-bottom: 0.8rem;
+}
+
+.contact-cta p {
+  margin-bottom: 1.5rem;
+}
